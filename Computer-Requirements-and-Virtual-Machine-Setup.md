@@ -87,7 +87,7 @@ RECOMMENDED: <a href="https://www.virtualbox.org/"><img src="images/vb.png" widt
     
 9. Enter your name as "Pathogen", your login name as "pathogen" and your password as "workshop". Or, you can used whatever you want for a username and password. Check the "Log in automatically without asking for the password box"
 
-    <img src="images/03_Lubuntu_un_pw.png", width="600">
+    <img src="images/03_Lubuntu_un_pw.png" width="600">
     
 10. On the next screen, click the "Install" button. Installation can take several minutes, or longer.
 
@@ -110,22 +110,22 @@ For another small wrinkle, there is currently not an ARM processor disk image av
     
 2. In UTM, select "Create a New Virtual Machine" and on the next screen select the "Virtualize" option. 
 
-    <img src="images/utm_1.png", width="400">
+    <img src="images/utm_1.png" width="400">
     
 3. Click the "Linux" option (next to the penguin) and on the next screen click "Browse..." to find the "ubuntu-22.04.4-live-server-arm64.iso" file you downloaded in step 1 above. Leave "Use Apple Virtualization" and "Boot from kernal image" **UN**checked. Click "Continue".
 
-    <img src="images/utm_2.png", width="400">
+    <img src="images/utm_2.png" width="400">
 
 4. Set Memory to 4096 MB and leave "CPU Cores" on "Default".
 
-    <img src="images/utm_3.png", width="400">
+    <img src="images/utm_3.png" width="400">
     
 5. Set the storage drive size to 40 GB. 
 6. Click "Continue" on the "Shared Directory" screen (i.e. don't set up a shared directory)
 7. Click "Save" on the "Summary" screen. 
 8. In the UTM screen that follows, push the big play button to start the VM.
 
-    <img src="images/utm_4.png", width="600">
+    <img src="images/utm_4.png" width="600">
 
 9. In the first screen select your language as "English". You can use arrows to navigate this and all the following setup screens. 
 
@@ -155,7 +155,7 @@ For another small wrinkle, there is currently not an ARM processor disk image av
 
 20. While the VM is rebooting, you will need to "eject" the media by clicking the circular icon at the top-right of your window and selecting "Eject" for the .iso file. 
 
-    <img src="images/utm_5.png", width="300">
+    <img src="images/utm_5.png" width="300">
 
 
 21. When the VM reboots you'll be prompted first for your login ("pathogen") and your password ("workshop"). There will be a lot of other text appearing on the screen, but just ignore it and type "pathogen", then Enter, then "workshop", then Enter. 
@@ -173,7 +173,7 @@ For another small wrinkle, there is currently not an ARM processor disk image av
 
 
 
-# [Back to table of contents](../README.md)
+**[Back to table of contents](../Home.md)**
 
 ---
 
