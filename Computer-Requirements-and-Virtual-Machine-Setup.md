@@ -29,7 +29,7 @@ RECOMMENDED: <a href="https://www.virtualbox.org/"><img src="images/vb.png" widt
 
 <img src="images/warn.png" width="25"/> **ATTENTION:** If you have a newer Mac with a Silicon chip (M1/M2/M3) then Virtual Box will not work on your system. Your best bet will be to use [UTM](https://mac.getutm.app/) following the instructions below. Install UTM from Github using the following link:
 
-<a href="https://github.com/utmapp/UTM/releases/latest/download/UTM.dmg"><img src="images/utm.png" width="60"/>**UTM**</a>
+### <a href="https://github.com/utmapp/UTM/releases/latest/download/UTM.dmg"><img src="images/utm.png" width="60"/>**UTM**</a>
  
 
 ---
@@ -51,7 +51,7 @@ RECOMMENDED: <a href="https://www.virtualbox.org/"><img src="images/vb.png" widt
 **Connectivity**: Ethernet or fast WiFi will be required throughout the workshop for software installation, data download, and to access online materials.  
 
 
-## VirtualBox Instructions
+## VirtualBox Instructions <img src="images/vb.png" width="70">
 
 1. Download the [Lubuntu 22.04 disk image](https://cdimage.ubuntu.com/lubuntu/releases/22.04.4/release/lubuntu-22.04.4-desktop-amd64.iso). 
 
@@ -98,11 +98,11 @@ RECOMMENDED: <a href="https://www.virtualbox.org/"><img src="images/vb.png" widt
 12. You will be prompted to install updates, which you should do. The password is "workshop" or whatever you entered as your password iin step 9 above. To safely shut down the VM upon completion of updates, click the bird icon in the bottom left of the screen to bring up the menu, then click "Leave", then "Shutdown". The window will close automatically after shutdown.  
     
 
-## UTM Instructions
+## UTM Instructions (Mac Silicon) <img src="images/utm.png" width="60">
 
 As mentioned above, there is currently no VirtualBox available for newer Macs running ARM M1, M2, or M3 (Silicon) processors. Instead you will have to use [UTM](https://mac.getutm.app/). 
 
-For another small wrinkle, there is currently not an ARM processor disk image available for Lubuntu. Instead you'll have to install the ARM version of Ubuntu server, then install the Lubuntu desktop. Just follow the steps below.
+For another small wrinkle, there is currently not an ARM processor disk image available for Lubuntu. Instead you'll have to 1) install the ARM version of Ubuntu server, then 2) install the Lubuntu desktop. Just follow the steps below.
 
 1. Download the ARM version of Ubuntu server v 22.04.4 [Link](https://cdimage.ubuntu.com/releases/22.04.4/release/ubuntu-22.04.4-live-server-arm64.iso). File size ~ 2.1 Gb.  
 
