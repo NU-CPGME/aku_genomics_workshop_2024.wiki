@@ -17,27 +17,11 @@ The **cons** are that for this workshop we will be limiting the memory and stora
 
 **Another con** is that virtual machines tend to run somewhere between a bit to a lot less efficiently than an operating system installed directly onto your computer. But for the short excericses in this workshop, this shouldn't make too much of a difference. 
 
-**Long story short:** If you want to start applying the lessons of this workshop to your own data, you'll probably want to take the time to install the software we use directly onto your own computer or a workstation. We've provided some instructions below that should help you get started. 
-
-### Virtualization software
-
-You will need a software application to create and run the VM image. You will only need one of these programs to run the VM.
-
-RECOMMENDED: <a href="https://www.virtualbox.org/"><img src="images/vb.png" width="60"/>**VirtualBox**</a>  
-
-<a href="https://www.vmware.com/products/workstation-player.html"><img src="images/vmware_wp.png" width="50"/>**VMWare Workstation Player**</a> (PC or Linux) OR <a href="https://www.vmware.com/products/fusion/fusion-evaluation.html"><img src="images/vmware_f.png" width="50"/>**VMWare Fusion**</a> (Macs)
-
-<img src="images/warn.png" width="25"/> **ATTENTION:** If you have a newer Mac with a Silicon chip (M1/M2/M3) then Virtual Box will not work on your system. Your best bet will be to use [UTM](https://mac.getutm.app/) following the instructions below. Install UTM from Github using the following link:
-
-### <a href="https://github.com/utmapp/UTM/releases/latest/download/UTM.dmg"><img src="images/utm.png" width="60"/>**UTM**</a>
- 
-
----
-# Create the workshop VM
+**Long story short:** If you want to start applying the lessons of this workshop to your own data, you'll probably want to take the time to install the software we use directly onto your own computer or a workstation. We'll provide some instructions during the workshop that should help you get started. 
 
 ## Hardware requirements
 
-**Operating System**: Windows, Mac, or Linux
+**Operating System**: Windows 10 or 11, Mac, or Linux
 
 **Processor**:
    
@@ -50,6 +34,25 @@ RECOMMENDED: <a href="https://www.virtualbox.org/"><img src="images/vb.png" widt
 
 **Connectivity**: Ethernet or fast WiFi will be required throughout the workshop for software installation, data download, and to access online materials.  
 
+## Virtualization software
+
+You will need a software application to create and run the VM image. 
+
+RECOMMENDED: <a href="https://www.virtualbox.org/"><img src="images/vb.png" width="60"/>**VirtualBox**</a>  
+
+OTHER OPTIONS (PAID): 
+<a href="https://www.vmware.com/products/workstation-player.html"><img src="images/vmware_wp.png" width="40"/>**VMWare Workstation Player**</a> (PC or Linux) OR <a href="https://www.vmware.com/products/fusion/fusion-evaluation.html"><img src="images/vmware_f.png" width="40"/>**VMWare Fusion**</a> (Macs)
+
+> <img src="images/warn.png" width="25"/> **ATTENTION:** If you have a newer Mac with a Silicon chip (M1/M2/M3) then Virtual Box will not work on your system. Instead use [UTM](https://mac.getutm.app/) following the [instructions below](#utm-instructions-mac-silicon-).  
+> Install UTM from Github using the following link: <a href="https://github.com/utmapp/UTM/releases/latest/download/UTM.dmg"><img src="images/utm.png" width="60"/>**UTM**</a>
+
+### Enabling Virtualization on Windows
+
+Windows 10 or 11 usually have virtualization turned on by default, however if you have an older system and/or try to follow the instructions below and receive an error message from VirtualBox that says "VT-x is disabled in the BIOS for all CPU modes" or a similar message, you may have to change some BIOS settings to enable virtualization. This is a little different for each processor or computer manufacturer, but some general instructions for enabling this setting can be found [here](https://support.microsoft.com/en-us/windows/enable-virtualization-on-windows-11-pcs-c5578302-6e43-4b4b-a449-8ced115f58e1) for Windows 11 or [here](https://www.simplilearn.com/enable-virtualization-windows-10-article#how_to_enable_virtualization_in_windows_1011) or [here](https://www.minitool.com/news/enable-virtualization-windows-10.html) for Windows 10. 
+
+---
+
+# Create the workshop VM
 
 ## VirtualBox Instructions <img src="images/vb.png" width="70">
 
