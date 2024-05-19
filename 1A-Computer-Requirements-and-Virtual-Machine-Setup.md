@@ -70,7 +70,7 @@ Windows 10 or 11 usually have virtualization turned on by default, however if yo
 
     <img src="images/vbox_new_2.png">
 
-4. Leave the "Create a Virtual Hard Disk Now" option selected and set the Disk Size to **40** Gb (not 25 Gb as in the screenshot below). Leave "Pre-allocate Full Size" **UN**checked. 
+4. Leave the "Create a Virtual Hard Disk Now" option selected and set the Disk Size to **40** Gb. Leave "Pre-allocate Full Size" **UN**checked. 
 
     <img src="images/vbox_new_3.png">
 
