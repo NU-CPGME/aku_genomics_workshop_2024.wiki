@@ -17,12 +17,12 @@
 
 ### Section 1A - [Computer Requirements and Virtual Machine Setup](1A-Computer-Requirements-and-Virtual-Machine-Setup)
 
-### Section 1B - [Terminal and the Command Line](1B-Terminal-and-Command-Line.md)
+### Section 1B - [Terminal and the Command Line](1B-Terminal-and-Command-Line)
 
-### Section 1C - [Basic Shell Programming](1C-Basic-shell-programming.md)
+### Section 1C - [Basic Shell Programming](1C-Basic-shell-programming)
 
-### Section 1D - [Installing Software](1D-Install-Software.md)
+### Section 1D - [Installing Software](1D-Install-Software)
 
-### Section 1E - [Setting up Mamba and Creating Environments](1E-Install-Mamba-and-Environments.md)
+### Section 1E - [Setting up Mamba and Creating Environments](1E-Install-Mamba-and-Environments)
 
-### Section 1F - [Introduction to Using Windows or Mac Computers for Bioinformatics](1F-Using-Mac-or-Windows-Natively.md)
+### Section 1F - [Introduction to Using Windows or Mac Computers for Bioinformatics](1F-Using-Mac-or-Windows-Natively)
