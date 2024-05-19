@@ -15,7 +15,7 @@
 
 ## Day 1
 
-### Section 1A - [Computer Requirements and Virtual Machine Setup](1A-Computer-Requirements-and-Virtual-Machine-Setup.md)
+### Section 1A - [[Computer Requirements and Virtual Machine Setup|1A-Computer-Requirements-and-Virtual-Machine-Setup.md]]
 
 ### Section 1B - [Terminal and the Command Line](1B-Terminal-and-Command-Line.md)
 
