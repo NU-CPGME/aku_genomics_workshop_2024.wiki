@@ -26,12 +26,6 @@ sudo apt get install curl
 "${SHELL}" <(curl -L micro.mamba.pm/install.sh)
 ```
 
-If you are on a Mac and would rather use Homebrew:
-
-```
-brew install micromamba
-```
-
 Since we will only have micromamba installed in our VM, for simplicity we will create a system alias to call micromamba any time we type the `conda` command:
 
 ```
