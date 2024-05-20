@@ -22,6 +22,7 @@ If you already have Miniconda, Conda, or Anaconda installed, you can continue to
 Otherwise, installing micromamba should be a snap:
 
 ```
+sudo apt get install curl
 "${SHELL}" <(curl -L micro.mamba.pm/install.sh)
 ```
 
@@ -75,7 +76,7 @@ New software can be installed in an existig environment by activating the enviro
 
 <img src="images/warn.png" width="20"/> As a warning, the more software packages you install in an environemnt, the more risk you'll have that conflicts will arise. Sometimes it can take a very long time (minutes or hours) for Conda to resolve those conflicts or else it can't resolve them at all. Just be aware. 
 
-**Example Option 3**: Environemnt files that contain lists of packages and other information can be used to quickly create environments. These are formatted as .yml configuration files.
+**Example Option 3**: Environment files that contain lists of packages and other information can be used to quickly create environments. These are formatted as .yml configuration files.
 
 Here is an example of a simple environment file we could save as a text file named "environment.yml":
 
