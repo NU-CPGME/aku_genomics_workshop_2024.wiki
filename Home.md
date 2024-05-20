@@ -26,3 +26,17 @@
 ### Section 1E - [Setting up Mamba and Creating Environments](1E-Install-Mamba-and-Environments)
 
 ### Section 1F - [Introduction to Using Windows or Mac Computers for Bioinformatics](1F-Using-Mac-or-Windows-Natively)
+
+## Day 2
+
+### Section 2A - [Introduction to Sequencing](2A-Introduction-to-Sequencing)
+
+### Section 2B - [Sequencing File Types](2B-Sequencing-File-Types)
+
+### Section 2C - [Short Read Quality Control and Trimming](2C-Short-Read-Quality-Control-and-Trimming)
+
+### Section 2D - [Short Read Sequence Assembly](2D-Short-Read-Sequence-Assembly)
+
+### Section 2E - [Genome Annotation](2E-Genome-Annotation)
+
+### Section 2F - [Reference Based Alignment](2F-Reference-Based-Alignment)
