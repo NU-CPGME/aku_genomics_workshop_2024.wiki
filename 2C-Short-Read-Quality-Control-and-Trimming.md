@@ -13,9 +13,13 @@
 conda activate asssembly
 ```
 
-Using `cd`, navigate to the "demo_data" folder. 
+Using `cd`, navigate to the "Downloads" folder where you downloaded the zip file. 
 
-You should see this as the output of your `ls` command:
+```
+unzip -d demo_data NU-CPGME\ aku_genomics_workshop\ main\ demo_data.zip
+``` 
+
+`cd` into the demo_data folder and you should see this as the output of your `ls` command:
 
 ```
 Alignments    MLTrees       Phylodynamics reads         reference
@@ -89,7 +93,7 @@ Files | Description
 
 ---
 
-# [Back to table of contents](../README.md)
+# [Back to table of contents](Home.md)
 
 
 ---
