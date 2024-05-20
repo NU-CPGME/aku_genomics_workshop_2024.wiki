@@ -87,7 +87,7 @@ For our purposes, we need to install Docker in order to be able to use the [EPI2
     sudo systemctl restart docker
     ```
     
-* After running the commands above, you will need to reboot the VM. After the VM reboots, test if Docker is working by reopening Terminal and typing:
+* **After running the commands above, you will need to reboot the VM.** After the VM reboots, test if Docker is working by reopening Terminal and typing:
 
     ```Shell
     docker run hello-world
@@ -98,7 +98,7 @@ For our purposes, we need to install Docker in order to be able to use the [EPI2
 
      ```Shell
      wget https://ont-exd-int-s3-euwst1-epi2me-labs.s3.amazonaws.com/installers/epi2me_5.1.10_amd64.deb
-     sudo apt install epi2me_5.1.10_amd64.deb
+     sudo apt install ./epi2me_5.1.10_amd64.deb
      ```
 
 * Open the Epi2Me application from the Lubuntu menu --> Accessories --> EPI2ME

@@ -22,8 +22,9 @@ If you already have Miniconda, Conda, or Anaconda installed, you can continue to
 Otherwise, installing micromamba should be a snap:
 
 ```
-sudo apt get install curl
+sudo apt install curl
 "${SHELL}" <(curl -L micro.mamba.pm/install.sh)
+source ~/.bashrc
 ```
 
 Since we will only have micromamba installed in our VM, for simplicity we will create a system alias to call micromamba any time we type the `conda` command:
@@ -38,11 +39,13 @@ source ~/.bashrc
 Enter the following commands, either one at a time or cut and paste all of them into your terminal. The order of the commands is important, though. For more information, check out [Bioconda](https://bioconda.github.io/)
 
 ```Shell
-conda config --add channels defaults
-conda config --add channels bioconda
-conda config --add channels conda-forge
-conda config --set channel_priority strict
+conda config append channels defaults
+conda config append channels bioconda
+conda config append channels conda-forge
+conda config set channel_priority strict
 ```
+
+> Note, the commands for adding channels and setting channel_priority are slightly different between micromamba and conda. The commands above are specific for micromamba and probably will give you an error in conda. 
 
 ### <a name="condainstall"></a>Step 3 - How to install packages in conda environments:
 
@@ -124,7 +127,8 @@ conda create \
   -c defaults \
   prokka=1.14.6
 ```
-
+<details>
+<summary><i>Click here for a note on MacOS installation</i></summary>
 ><img src="images/warn.png" width="25" /> WARNING: If you are installing prokka on a Mac, the Conda version has been too buggy to use. Until it's fixed someday, you would have to use the following commands to install prokka on Mac:
 >
 >Using [HomeBrew](https://docs.brew.sh/): 
@@ -141,6 +145,7 @@ conda create \
 >git clone https://github.com/tseemann/prokka.git $HOME/prokka
 >$HOME/prokka/bin/prokka --setupdb
 >```
+</details>
 
 ---
 
@@ -155,6 +160,8 @@ conda create \
   ivar snippy=4.6.0 snpeff=4
 ```
 
+<details>
+<summary><i>Click here for a note on MacOS installation</i></summary>
 > <img src="images/warn.png" width="25" /> NOTE: On MacOS, the conda version of snippy is broken. To install manually if you have [HomeBrew](https://docs.brew.sh/): 
 > 
 > ```Shell
@@ -177,8 +184,7 @@ conda create \
 > ```Shell
 > conda create -n alignment -c conda-forge -c bioconda -c defaults ivar
 > ``` 
->
-> 
+</details>
 
 ---
 
@@ -190,7 +196,7 @@ conda create \
   -c conda-forge \
   -c bioconda \
   -c defaults \
-  treetime iqtree2 mafft
+  treetime iqtree mafft
 ```
 
 ## GitHub <img src="images/github.png" width="50"/> 
