@@ -87,7 +87,7 @@ For our purposes, we need to install Docker in order to be able to use the [EPI2
     sudo systemctl restart docker
     ```
     
-* After running the commands above, you will need to quite and then restart the Terminal. To test if Docker is working, type:
+* After running the commands above, you will need to reboot the VM. After the VM reboots, test if Docker is working by reopening Terminal and typing:
 
     ```Shell
     docker run hello-world
