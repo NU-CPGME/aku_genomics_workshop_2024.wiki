@@ -272,7 +272,7 @@ Col | Description
 
 ---
 
-# [Back to table of contents](Home.md)
+# [Back to table of contents](Home)
 
 ---
 

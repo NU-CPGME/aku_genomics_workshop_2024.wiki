@@ -33,6 +33,9 @@ snippy \
 	--ram 4
 ```
 
+> <img src="images/warn.png" width="25" /> In the command above we are limiting the alignment to just one thread (`--cpus 1`) and a maximum of 4 Gb of memory (`--ram 4`). This is only because we are working with limited computer resources in the VM for the workshop. On a normal laptop or workstation you would probably use more threads and shouldn't have to set the `--ram` option at all. 
+
+
 <details>
 <summary><i>Click here for a note on MacOS installation</i></summary>
 > <img src="images/warn.png" width="25" /> NOTE: If you have a newer version of MacOS, you may get an error right after this step in the process: 
@@ -280,7 +283,7 @@ Using Tablet can be helpful for quickly visualizing and validating important or 
 
 ---
 
-# [Back to table of contents](Home.md)
+# [Back to table of contents](Home)
 
 ---
 

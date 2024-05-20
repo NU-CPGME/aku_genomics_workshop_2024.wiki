@@ -52,7 +52,24 @@ Files | Description
 `contigs.fasta` | Assembly contig sequences.
 `scaffolds.fasta` | Scaffold sequnences. Scaffolds consist of contigs joined by N's at sites with paired reads support.
 `spades.log` | Log file. Useful for troubleshooting poor or failed assemblies.
-`assembly_graph.fasta` | Graph of assembly showing contig connections. May be useful for assembly quality assessment. Can be visualized with a graph viewer like [Bandage](https://rrwick.github.io/Bandage/)  
+`assembly_graph.fastg` | Graph of assembly showing contig connections. Can be useful for assembly quality assessment. 
+
+**Visualizing the Assembly Graph** 
+
+Sometimes looking at the assembly graph produced by Spades can be useful to get a sense of how contiguous the assembly is. 
+
+To do so we can use [Bandage](https://rrwick.github.io/Bandage/). <img src="images/bandage.png" width="50" />
+
+```Shell
+sudo apt install bandage
+Bandage
+```
+
+In the Bandage window, select File --> Load Graph and select the "assembly_graph.fastg" graph file in the GAS_assembly directory. 
+
+<img src="images/bandage_screen.png" width="75%"/>
+
+In the graph the thick colored bars are the assembly sequence contigs with sizes proportional to their sequence lengths. The thin black lines show regions of ambiguity where the assembler identified two or more possible linkages between contigs but could not resolve them. You can drag the sequences in the window or zoom in for a better look at certain regions, or you can overlay the contigs with information such as the read depth.   
 
 ---
 
@@ -97,7 +114,7 @@ FYI: The **N50** value is used to assess assembly contiguity. It is defined as t
 
 ---
 
-# [Back to table of contents](Home.md)
+# [Back to table of contents](Home)
 
 
 ---
