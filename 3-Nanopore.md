@@ -15,7 +15,7 @@ Then unzip the reads to a new directory and combine the two partial read files u
 
 ```
 cd ~/Downloads
-unzip -d nanopore_reads 'NU-CPGME aku_genomics_2024 main nanopore_reads.zip'
+unzip -d nanopore_reads 'NU-CPGME aku_genomics_workshop_2024 main nanopore_reads.zip'
 cd nanopore_reads
 cat PA_nanopore_pt1.fastq.gz PA_nanopore_pt2.fastq.gz > PA_nanopore.fastq.gz
 ```
@@ -29,10 +29,6 @@ conda create -y \
   -c bioconda \
   -c defaults \
   filtlong=0.2.1 raven-assembler=1.5.3 medaka=1.11.3 quast
-```
-
-```
-conda activate nanopore
 ```
 
 ## 3. Read filtering
@@ -51,6 +47,8 @@ To see other filtering options, follow the link above.
 Filtlong outputs the filtered reads to STDOUT, so we'll capture that output with a pipe `|` and gzip it:
 
 ```
+conda activate nanopore
+
 filtlong \
   --min_length 1000 \
   --keep_percent 95 \
@@ -256,10 +254,46 @@ medaka_consensus \
 
 Results will be output as `consensus.fasta` a directory named `medaka`. 
 
-## 7. Correcting with short reads
+## 7. Combined Long- and Short Read Assembly
 
+There are advantages and disadvantages to the short- and long read assembly approaches:
 
+Short Read Assembly | Long Read Assembly
+--- | ---
+Low sequence error rate | Higher sequence error (variable)
+Poor repeat resolution | Better repeat resolution
+Fragmentary assembly | High contiguity / completeness
 
+Assembly approaches that combine the strengths of both data types may improve assembly accuracy and completeness.
+
+### Combined assembly approaches:
+
+#### Hybrid assembly
+
+De-bruijn graph assembly with long and short reads or use long reads to order contigs generated with short reads and fill gaps
+(Example: SPAdes)
+
+#### Sequential assembly
+
+1. Assemble using long reads alone using one (or more) of the long-read assemblers
+2. Correct any potential assembly errors with high accuracy short reads using one (or more) of the software packages below:
+  * [Pilon](https://github.com/broadinstitute/pilon/wiki)
+  * [Polypolish](https://github.com/rrwick/Polypolish)
+  * [Polca](https://github.com/alekseyzimin/masurca?tab=readme-ov-file#polca)
+3. Optional: Join and circularize chromosomes and plasmids. This used to be a more useful step with assemblies using older, less accurate R9.4.1 Nanopore flow cells as short read correction was sometime so extensive as to allow circularization to be performed.  
+  * [Circlator](https://sanger-pathogens.github.io/circlator/)
+
+**Sequential Assembly Pipeline Program**: [Unicycler](https://github.com/rrwick/Unicycler) <img src="images/unicycler.png" width="150" />
+
+This program uses SPAdes, miniasm, and Racon with short and long reads to generate assemblies
+Steps:
+
+1. Generates assembly from short reads (SPAdes)
+2. Assembly with combined long reads and contigs from step 1 (miniasm/Racon)
+3. Bridge ambiguous connections using long reads
+4. Circularization of contigs
+
+**[Trycycler](https://github.com/rrwick/Trycycler)**
 
 ---
 
