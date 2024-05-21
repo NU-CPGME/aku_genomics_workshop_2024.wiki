@@ -1,0 +1,270 @@
+# Nanopore Assembly
+
+### May 2024
+
+*Egon A. Ozer, MD PhD (<e-ozer@northwestern.edu>)*  
+*Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)* 
+
+----
+
+## 1. Download nanopore demo data
+
+Follow the link to download the nanopore demonstration data: [Link](https://download-directory.github.io?url=https://github.com/NU-CPGME/aku_genomics_workshop_2024/tree/main/nanopore_reads)
+
+Then unzip the reads to a new directory and combine the two partial read files using `cat`. In order to overcome the file size limit on GitHub we had split the full read file, so now we have to rejoin the two downloaded halves: 
+
+```
+cd ~/Downloads
+unzip -d nanopore_reads 'NU-CPGME aku_genomics_2024 main nanopore_reads.zip'
+cd nanopore_reads
+cat PA_nanopore_pt1.fastq.gz PA_nanopore_pt2.fastq.gz > PA_nanopore.fastq.gz
+```
+
+##  2. Create the conda environment
+
+```
+conda create -y \
+  -n nanopore \
+  -c conda-forge \
+  -c bioconda \
+  -c defaults \
+  filtlong=0.2.1 raven-assembler=1.5.3 medaka=1.11.3 quast
+```
+
+```
+conda activate nanopore
+```
+
+## 3. Read filtering
+
+Light filtering of the sequence read files can sometimes improve assemblies by removing very short and/or very low quality reads. 
+
+A tool that can be used to do this is [Filtlong](https://github.com/rrwick/Filtlong). <img src="images/filtlong.png" width="100" />
+
+We'll filter based on two criteria:
+
+1. A minimum read length of 1000 bp (`--min_length 1000`)
+2. Removing the lowest quality 5% of the reads, i.e. keeping the 95% of the sequence with the highest base qualities (`--keep_percent 95`)
+
+To see other filtering options, follow the link above.
+ 
+Filtlong outputs the filtered reads to STDOUT, so we'll capture that output with a pipe `|` and gzip it:
+
+```
+filtlong \
+  --min_length 1000 \
+  --keep_percent 95 \
+  PA_nanopore.fastq.gz | \
+  gzip > PA_nanopore_filt.fastq.gz 
+```
+
+<img src="images/warn.png" width="25" /> **More filtering is not necessariy better**. Assemblies can sometimes get worse the more you try to filter your input reads, so a light touch is preferable.
+
+## 4. Assemblers
+
+There are many choices for long read assemblers and there can be a fair amount of variation in their outputs. Here are few assembler options to be aware of:
+
+### 4.1 [Flye](https://github.com/fenderglass/Flye) 
+* Includes polishing step that aligns reads to assembly and corrects likely errors
+* Good balance between speed and accuracy
+
+### 4.2 [Raven](https://github.com/lbcb-sci/raven) 
+* OLC assembler with accelerated overlap step
+* Includes polish step and circularizes contigs if possible
+
+### 4.3 [Minimap2](https://github.com/lh3/minimap2) / [Miniasm](https://github.com/lh3/miniasm) / [Minipolish](https://github.com/rrwick/Minipolish)
+* Three separate programs that are run sequentially to generate a consensus assembly:
+  * **Minimap2**: Generates all-vs-all mapping of the nanopore reads to each other to find overlaps
+  * **Miniasm**: OLC-based assembler to combine reads based on overlaps. This does not include a consensus-generating step so the sequence quality is the same as the individual reads used to generate the sequences
+  * **Minipolish**: Aligns reads to miniasm-out sequences to produce a polished and higher-quality consensus sequence
+* The minipolish package includes scripts to run all the steps sequentially
+
+### 4.4 [Canu](https://github.com/marbl/canu)
+* Revision of the Celera assembler designed for Sanger sequence assemblies, but optimized for Nanopore or PacBio reads
+* Performs read correction, read trimming, and assembly
+* Many options, highly customizable
+* Very slow
+
+### 4.5 [NextDenovo](https://github.com/Nextomics/NextDenovo) / [NextPolish](https://github.com/Nextomics/NextPolish)
+* Performs read correction prior to assembly (like Canu), but faster and requiring fewer computer resources
+* Requires separate configuration files which decreases efficiency of multiple assemblies
+
+### 4.6 [NECAT](https://github.com/xiaochuanle/NECAT)
+* Read correction, assembly, and optional polishing
+* Also needs separate configuration files for each assembly
+
+## 5. Assembly
+
+For this exercise we'll pick one assembler, Raven, because in testing it was one of the fastest-performing and produced the most contiguous sequence for our demo sequence reads. *Raven is not necessarily the best assembler in all situations.*
+
+For this example we will use the `-t 1` option to use our single VM CPU and will also add `--graphical-fragment-assembly raven.gfa` to output a graph file we can view in Bandage.  
+
+```Shell
+raven \
+  -t 1 \
+  --graphical-fragment-assembly raven.gfa \
+  PA_nanopore_filt.fastq.gz > raven.fasta
+```
+
+We can view the results in Quast. Note the difference relative to the Quast results from the Illumina assembly we performed yesterday.
+
+```Shell
+quast raven.fasta
+```
+
+And we can view the contig graph in Bandage. If more than one contig was produced it may show ambiguity in repetitive regions.
+
+```Shell
+Bandage load raven.gfa
+```
+
+<details>
+<summary><i>OPTIONAL: Click here for Flye assembly instructions</i></summary>
+
+To assemble the reads using Flye, you will first need to create a conda environment for Flye: 
+
+```Shell
+conda deactivate
+conda create -y \
+  -n flye \
+  -c conda-forge \
+  -c bioconda \
+  -c defaults \
+  flye=2.9.3 quast
+```
+
+To run the assembly, we'll call Flye using one thread and output the results to a directory "flye_assembly". Since our reads were generated on an Oxford Nanopore R10.4.1 flowcell using the super high accuracy basecalling model, we will use the `--nano-hq` for the reads. We'll also activate the scaffolding feature for the graph output. Note that scaffolding is off by default as it may add gaps to the assembly contigs. We'll use it for demonstration purposes here, but you will usually leave scaffolding off.    
+
+```Shell
+conda activate flye
+flye \
+  --nano-hq PA_nanopore_filt.fastq.gz \
+  --threads 1 \
+  --scaffold \
+  --out-dir flye_assembly
+```
+
+When this completes you can view characteristics of the contig(s) produced such as their lengths and whether they were circularized or not by viewing the `flye_assembly/assembly_info.txt` file.
+
+For example (your results may not look like this):
+
+```
+#seq_name	length	cov.	circ.	repeat	mult.	alt_group	graph_path
+contig_1	6724283	25	Y	N	1	*	1
+```
+
+View assembly characteristics in Quast and and graph in Bandage:
+
+```Shell
+quast flye_assembly/assembly.fasta
+```
+
+```Shell
+Bandage load flye_assembly/assembly_graph.gfa
+```
+</details>
+
+
+
+
+
+
+
+
+<details>
+<summary><i>OPTIONAL: Click here for Miniasm assembly instructions</i></summary>
+To assemble the reads using the Minimap2 / Miniasm / Minipolish pipeline, you will first need to create a conda environment: 
+
+```Shell
+conda deactivate
+conda create -y \
+  -n miniasm \
+  -c conda-forge \
+  -c bioconda \
+  -c defaults \
+  minimap miniasm minipolish quast
+```
+
+1. First we'll use minimap2 to align all of our sequence reads to each other (all-vs-all) using built-in parameters optimized for Nanopore reads (`-x ava-ont`) and identify all the overlap coordinates. The output of minimap2 is a .paf formatted file. We'll gzip this to save storage space.
+
+	```Shell
+	conda activate miniasm
+	minimap2 \
+	  -x ava-ont \
+	  -t 1 \
+	  PA_nanopore_filt.fastq.gz \
+	  PA_nanopore_filt.fastq.gz | \
+	  gzip > PA_nanopore.paf.gz
+	```
+
+2. Next, we'll generate a non-consensus assembly of the reads with miniasm based on the overlap coordinates. This is output to a .gfa graph file.
+
+    ```Shell
+    miniasm \
+      -f PA_nanopore_filt.fastq.gz \
+      PA_nanopore.paf.gz > PA_nanopore.gfa
+    ```
+3. Now we'll use minipolish to correct any errors in and generate the consensus sequences. This is also output to a .gfa graph file.
+
+    ```Shell
+    minipolish \
+      --threads 1 \
+      PA_nanopore_filt.fastq.gz \
+      PA_nanopore.gfa > PA_nanopore_minipolish.gfa
+    ```
+4. Finally, we'll convert the .gfa formatted contig file to a fasta-formatted sequence file using a simple awk one-liner:
+
+    ```Shell
+    awk '/^S/{print ">"$2"\n"$3}' PA_nanopore_polished.gfa > PA_nanopore_minipolish.fasta
+    ```
+
+Now you can view the assembly in Quast:
+
+```Shell
+quast PA_nanopore_minipolish.fasta
+```
+
+And the graph with Bandage:
+
+```Shell
+Bandage load PA_nanopore_minipolish.gfa
+```
+</details>
+
+## 6. Polishing
+
+Although the assemblers and pipelines listed above include a polishing step where sequence reads are used to validate and correct the assembly, you'll likely also want to perform a secondary polishing step using Oxford Nanopore's [Medaka](https://github.com/nanoporetech/medaka). 
+
+This program has multiple functions, however we'll be using it here for polishing the assembly and generating a new consensus sequence. Though they all use the same fastq read files as input, the difference between Medaka and the other polisher algorithms is that Medaka uses neural networks based specifically on the basecalling model used to generate the sequence reads. It tends to produce more accurate results than other alignment-based methods.
+
+In this step, we will use the predefined `medaka_consensus` pipeline in Medaka that performs the following functions:
+
+1. `mini_align`: aligns reads to the assembly with minimap2
+2. `medaka consensus`: Generates the consensus
+3. `medaka stitch`: Outputs the fasta sequence
+
+The `-i` option points to our sequence reads and `-d` is the assembly produced by Raven. Normally we would not set the `-b` option for the batch size, but we have to reduce the value from the default 100 to keep from running out of memory in the VM. 
+
+```Shell
+conda deactivate
+conda activate nanopore
+medaka_consensus \
+  -i PA_nanopore_filt.fastq.gz \
+  -d raven.fasta 
+  -b 20
+```
+
+Results will be output as `consensus.fasta` a directory named `medaka`. 
+
+## 7. Correcting with short reads
+
+
+
+
+---
+
+# [Back to table of contents](Home)
+
+
+---
+<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
