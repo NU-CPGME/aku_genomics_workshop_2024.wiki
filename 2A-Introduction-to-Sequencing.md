@@ -11,7 +11,7 @@ Use the presentation time to download the demo data we'll be using in the exerci
 
 ### [Download data](https://download-directory.github.io?url=https://github.com/NU-CPGME/aku_genomics_workshop_2024/tree/main/demo_data)
 
-### View the presentation slides [here](presentations/NextGenSeqIntro.pdf).
+### View the presentation slides [here](presentations/Intro_To_Microbial_Genomics_2024.pdf).
 
 ---
 
