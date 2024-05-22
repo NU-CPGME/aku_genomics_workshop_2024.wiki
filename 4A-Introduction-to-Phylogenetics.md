@@ -66,7 +66,7 @@ Generate an ML tree using the alignment from **Exercise 1**
 iqtree2 \
   -s SARSCoV2_BA4.sequences_aligned.fasta \
   -T AUTO \
-  -B 100
+  -B 1000
 ```
 
 We will visualize the tree with **FigTree** <img width="50" src="images/Figtree.png">
