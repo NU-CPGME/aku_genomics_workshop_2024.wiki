@@ -7,7 +7,7 @@
 
 ## 1. Download nanopore demo data
 
-Follow the link to download the nanopore demonstration data: [Link](https://download-directory.github.io?url=https://github.com/NU-CPGME/aku_genomics_workshop_2024/tree/main/nanopore_reads)
+Follow the link to download the nanopore demonstration data: [nanopore_reads](https://download-directory.github.io?url=https://github.com/NU-CPGME/aku_genomics_workshop_2024/tree/main/nanopore_reads)
 
 Then unzip the reads to a new directory and combine the two partial read files using `cat`. In order to overcome the file size limit on GitHub we had split the full read file, so now we have to rejoin the two downloaded halves: 
 

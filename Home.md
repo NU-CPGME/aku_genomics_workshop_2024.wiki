@@ -43,6 +43,10 @@
 
 ## Day 3
 
-### Section 3A - [3A Nanopore Assembly](3A-Nanopore-Assembly)
+### Section 3A - [Nanopore Assembly](3A-Nanopore-Assembly)
 
-### Section 3B - [3B-Nanopore Alignment and Variant Calling](3B-Nanopore-Alignment-and-Variant-Calling)
+### Section 3B - [Nanopore Alignment and Variant Calling](3B-Nanopore-Alignment-and-Variant-Calling)
+
+## Day 4
+
+### Section 4A - [Introduction to Phylogenetics](4A-Introduction-to-Phylogenetics)
