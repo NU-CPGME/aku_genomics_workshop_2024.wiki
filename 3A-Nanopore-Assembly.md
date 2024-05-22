@@ -256,6 +256,22 @@ medaka_consensus \
 
 Results will be output as `consensus.fasta` a directory named `medaka`. 
 
+<details>
+<summary><i>OPTIONAL: Annotate the new assembly</i></summary>
+
+Now that you've generated a new high quality genome assembly, you can annotate it using Prokka.
+
+Download the reference genome sequence PAO1 from NCBI:
+
+```
+wget -O PAO1.gbk.gz https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/006/765/GCA_000006765.1_ASM676v1/GCA_000006765.1_ASM676v1_genomic.gbff.gz
+gzip -d PAO1.gbk.gz
+```
+
+Use the `annotation` conda environment and generate annotations from your Medaka consensus sequence.
+
+</details>
+
 ## 7. Combined Long- and Short Read Assembly
 
 There are advantages and disadvantages to the short- and long read assembly approaches:
