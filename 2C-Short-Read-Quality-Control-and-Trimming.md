@@ -8,7 +8,7 @@
 **Before we start:**
 
 ```Shell
-conda activate asssembly
+conda activate assembly
 ```
 
 Using `cd`, navigate to the "Downloads" folder where you downloaded the zip file. 

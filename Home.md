@@ -40,3 +40,9 @@
 ### Section 2E - [Genome Annotation](2E-Genome-Annotation)
 
 ### Section 2F - [Reference Based Alignment](2F-Reference-Based-Alignment)
+
+## Day 3
+
+### Section 3A - [3A Nanopore Assembly](3A-Nanopore-Assembly)
+
+### Section 3B - [3B-Nanopore Alignment and Variant Calling](3B-Nanopore-Alignment-and-Variant-Calling)

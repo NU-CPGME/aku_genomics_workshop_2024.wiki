@@ -53,7 +53,7 @@ Trim primers
 ivar trim \
 	-q 0 \
 	-i COV07735.nanopore_sorted.bam \
-	-b /home/pathogen/Dowloads/demo_data/reference/nCoV-2019.ivar.bed \
+	-b /home/pathogen/Downloads/demo_data/reference/nCoV-2019.ivar.bed \
 	-p COV07735.trimmed
 samtools sort -o COV07735.trimmed_sorted.bam COV07735.trimmed.bam
 samtools index COV07735.trimmed_sorted.bam
@@ -67,7 +67,7 @@ samtools mpileup \
 	-A \
 	-d 0 \
 	-Q 0 \
-	--reference /home/pathogen/Dowloads/demo_data/reference/nCoV-2019.reference.fasta \
+	--reference /home/pathogen/Downloads/demo_data/reference/nCoV-2019.reference.fasta \
 	COV07735.trimmed_sorted.bam \
 	> COV07735.pileup.txt
 ```
