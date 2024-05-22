@@ -250,7 +250,7 @@ conda deactivate
 conda activate nanopore
 medaka_consensus \
   -i PA_nanopore_filt.fastq.gz \
-  -d raven.fasta 
+  -d raven.fasta \
   -b 20
 ```
 
