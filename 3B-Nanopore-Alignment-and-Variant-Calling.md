@@ -32,9 +32,9 @@ cd ~/Downloads/nanopore_reads
 minimap2 \
   -ax map-ont \
   ~/Downloads/demo_data/reference/nCoV-2019.reference.fasta \
-  COV07735.nanopore.fastq.gz > COV07735.nanopore.sam \
-samtools view -bS -F 4 COV07735.nanopore.sam > COV07735.nanopore.bam \
-samtools sort -o COV07735.nanopore_sorted.bam COV07735.nanopore.bam \
+  COV07735.nanopore.fastq.gz > COV07735.nanopore.sam
+samtools view -bS -F 4 COV07735.nanopore.sam > COV07735.nanopore.bam
+samtools sort -o COV07735.nanopore_sorted.bam COV07735.nanopore.bam
 samtools index COV07735.nanopore_sorted.bam
 ```
 

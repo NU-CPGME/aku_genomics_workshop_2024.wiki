@@ -1,6 +1,4 @@
-# Using the Teriminal and Command Line
-
-### May, 2024
+**May, 2024**
 
 *Egon A. Ozer, MD PhD (<e-ozer@northwestern.edu>)*  
 *Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)*  
@@ -255,7 +253,7 @@ Some useful commands in `nano`
 
 ---
 
-# [Back to table of contents](../Home.md)
+# [Back to table of contents](Home)
 
 ---
 

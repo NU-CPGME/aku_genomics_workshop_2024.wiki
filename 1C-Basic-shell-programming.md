@@ -1,6 +1,4 @@
-# Basic shell programming
-
-### May 2024
+**May 2024**
 
 *Egon A. Ozer, MD PhD (<e-ozer@northwestern.edu>)*  
 *Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)*  
@@ -220,7 +218,7 @@ Creating shell scripts like this is one way to start creating, maintaining, and 
 
 ---
 
-# [Back to table of contents](Home.md)
+# [Back to table of contents](Home)
 
 ---
 

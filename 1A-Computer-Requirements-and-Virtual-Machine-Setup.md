@@ -23,8 +23,9 @@ The **cons** are that for this workshop we will be limiting the memory and stora
 
 **Operating System**: Windows 10 or 11, Mac, or Linux
 
-**Processor**:
-   
+**Processor**:  
+At least 2 CPUs required.  
+
 * Preferred: 64-bt Intel or AMD x86 processor, at least 2 GHz recommended
 * Alternative: ARM M1, M3, or M3 "Silicon" processor (i.e. 2020 or newer Macs)
 
@@ -66,7 +67,7 @@ Windows 10 or 11 usually have virtualization turned on by default, however if yo
 
     <img src="images/vbox_new_1.png"> 
 
-3. On the next screen set the Base Memory to "4096" and set the Processors to "1"
+3. On the next screen set the Base Memory to "4096" and set the Processors to "2".
 
     <img src="images/vbox_new_2.png">
 
@@ -176,7 +177,7 @@ For another small wrinkle, there is currently not an ARM processor disk image av
 
 
 
-**[Back to table of contents](../Home.md)**
+**[Back to table of contents](Home)**
 
 ---
 

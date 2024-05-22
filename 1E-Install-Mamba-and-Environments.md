@@ -1,6 +1,4 @@
-# Installing Software with Mamba
-
-### May, 2024
+**May, 2024**
 
 *Egon A. Ozer, MD PhD (<e-ozer@northwestern.edu>)*  
 *Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)* 
@@ -26,6 +24,8 @@ sudo apt install curl
 "${SHELL}" <(curl -L micro.mamba.pm/install.sh)
 source ~/.bashrc
 ```
+
+You will be asked several questions about where to install certain components of the software. For this workshop, just select the default options by pressing "Enter" at each question.
 
 Since we will only have micromamba installed in our VM, for simplicity we will create a system alias to call micromamba any time we type the `conda` command:
 
@@ -104,7 +104,7 @@ We are going to use software in conda environments for several exercies in the r
 
 ---
 
-**A. `assembly` Environment**
+###A. `assembly` Environment
 
 ```
 conda create \

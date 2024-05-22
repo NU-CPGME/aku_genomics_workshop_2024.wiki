@@ -1,6 +1,4 @@
-# Software Installation
-
-### May 2024
+**May 2024**
 
 *Egon A. Ozer, MD PhD (<e-ozer@northwestern.edu>)*  
 *Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)* 
@@ -109,7 +107,7 @@ For our purposes, we need to install Docker in order to be able to use the [EPI2
 
 ---
 
-# [Back to table of contents](Home.md)
+# [Back to table of contents](Home)
 
 ---
 
