@@ -243,6 +243,8 @@ In this step, we will use the predefined `medaka_consensus` pipeline in Medaka t
 
 The `-i` option points to our sequence reads and `-d` is the assembly produced by Raven. Normally we would not set the `-b` option for the batch size, but we have to reduce the value from the default 100 to keep from running out of memory in the VM. 
 
+As newer versions of the Dorado basecaller output the name of the basecalling model in the header of each read, Medaka will try to automatically detect the model from the input reads. If you are using reads generated from older versions of Guppy, for instance, you may have to manually provide Medaka with the model. 
+
 ```Shell
 conda deactivate
 conda activate nanopore
