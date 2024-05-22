@@ -104,7 +104,7 @@ We are going to use software in conda environments for several exercies in the r
 
 ---
 
-###A. `assembly` Environment
+### A. `assembly` Environment
 
 ```
 conda create \
@@ -117,7 +117,7 @@ conda create \
 
 ---
 
-**B. `annotation` Environment**
+### B. `annotation` Environment
 
 ```
 conda create \
@@ -149,7 +149,7 @@ conda create \
 
 ---
 
-**C. `alignment` Environment**
+### C. `alignment` Environment
 
 ```
 conda create \
@@ -188,7 +188,7 @@ conda create \
 
 ---
 
-**D. `phylogenetics` Environment**
+### D. `phylogenetics` Environment
 
 ```
 conda create \
@@ -223,7 +223,7 @@ Using `git` and GitHub for software development and version control could be the
 
 ---
 
-# [Back to table of contents](Home.md)
+# [Back to table of contents](Home)
 
 ---
 

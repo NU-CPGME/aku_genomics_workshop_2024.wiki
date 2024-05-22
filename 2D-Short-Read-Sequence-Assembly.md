@@ -1,6 +1,4 @@
-# Short Read Sequence Assembly
-
-### May, 2024
+**May, 2024**
 
 *Egon A. Ozer, MD PhD (<e-ozer@northwestern.edu>)*  
 *Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)* 
