@@ -17,15 +17,14 @@ For this workshop we'll be using [micromamba](https://mamba.readthedocs.io/en/la
 
 If you already have Miniconda, Conda, or Anaconda installed, you can continue to use those for package management or follow the instructions [here](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html) to install Mamba. 
 
-Otherwise, installing micromamba should be a snap:
+Otherwise, installing micromamba should be a snap:</br>
+<i>(This command automatically picks all the default options)</i>
 
 ```
 sudo apt install curl
-"${SHELL}" <(curl -L micro.mamba.pm/install.sh)
+"${SHELL}" < <(curl -L micro.mamba.pm/install.sh)
 source ~/.bashrc
 ```
-
-You will be asked several questions about where to install certain components of the software. For this workshop, just select the default options by pressing "Enter" at each question.
 
 Since we will only have micromamba installed in our VM, for simplicity we will create a system alias to call micromamba any time we type the `conda` command:
 
