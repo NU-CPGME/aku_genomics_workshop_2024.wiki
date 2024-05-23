@@ -54,7 +54,7 @@ mafft \
   > HIV1_CON_2021_env_DNA_aligned.fasta
 ```
 
-Visualize each alignment with **seaview**. <img width="40" src="images/seaview.png">
+Visualize each alignment with **seaview**. <img width="40" src="images/seaview.png" />
 
 #### 2. Tree building (ML Phylogenies)
 
@@ -69,7 +69,7 @@ iqtree2 \
   -B 1000
 ```
 
-We will visualize the tree with **FigTree** <img width="50" src="images/Figtree.png">
+We will visualize the tree with **FigTree** <img src="images/FigTree.png" width="50" />
 
 * If it takes too long we will run this instead (this command will provide the model and not run bootstraps):
 
@@ -116,7 +116,7 @@ We will apply simple concepts of coalescence and phylodynamics to analyze popula
     --attribute country
   ```
 
-We will visualize the tree with **FigTree** <img width="50" src="images/Figtree.png">
+We will visualize the tree with **FigTree** <img src="images/FigTree.png" width="50"/>
 
 **With this final visualization we can estimate the most likely origin and expansion pattern of BA.4.**
 
