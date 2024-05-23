@@ -50,3 +50,5 @@
 ## Day 4
 
 ### Section 4A - [Introduction to Phylogenetics](4A-Introduction-to-Phylogenetics)
+
+### Section 4B - [R Basics](4B-R-Basics)
