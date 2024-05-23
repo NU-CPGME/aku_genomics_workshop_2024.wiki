@@ -24,7 +24,7 @@ The **cons** are that for this workshop we will be limiting the memory and stora
 **Operating System**: Windows 10 or 11, Mac, or Linux
 
 **Processor**:  
-At least 2 CPUs required.  
+At least 3 CPUs required in order to use Epi2Me.  
 
 * Preferred: 64-bt Intel or AMD x86 processor, at least 2 GHz recommended
 * Alternative: ARM M1, M3, or M3 "Silicon" processor (i.e. 2020 or newer Macs)
@@ -67,7 +67,7 @@ Windows 10 or 11 usually have virtualization turned on by default, however if yo
 
     <img src="images/vbox_new_1.png"> 
 
-3. On the next screen set the Base Memory to "4096" and set the Processors to "2".
+3. On the next screen set the Base Memory to "4096" and set the Processors to at least "3".
 
     <img src="images/vbox_new_2.png">
 
