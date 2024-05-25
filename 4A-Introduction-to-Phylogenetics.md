@@ -11,7 +11,7 @@ During this part of the workshop we are going to introduce basic concepts needed
 First, we need to activate the phylogenetics environment
 
 ```
-conda activate phylogenetics
+micromamba activate phylogenetics
 ```
 
 Download the dataset: [phylo_data](https://download-directory.github.io?url=https://github.com/NU-CPGME/aku_genomics_workshop_2024/tree/main/phylo_data)
@@ -71,6 +71,10 @@ iqtree2 \
 
 We will visualize the tree with **FigTree** <img src="images/FigTree.png" width="50" />
 
+```Shell
+figtree SARSCoV2_BA4.sequences_aligned.fasta.treefile
+```
+
 * If it takes too long we will run this instead (this command will provide the model and not run bootstraps):
 
 ```
@@ -121,6 +125,10 @@ We will apply simple concepts of coalescence and phylodynamics to analyze popula
   ```
 
 We will visualize the tree with **FigTree** <img src="images/FigTree.png" width="50"/>
+
+```Shell
+figtree 
+```
 
 **With this final visualization we can estimate the most likely origin and expansion pattern of BA.4.**
 

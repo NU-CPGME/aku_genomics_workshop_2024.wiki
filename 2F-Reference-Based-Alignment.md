@@ -18,7 +18,7 @@ We'll start with alignment of the _S. pyogenes_ reads against the reference geno
 **Commands**
 
 ```Shell
-conda activate alignment
+micromamba activate alignment
 ```
 
 ```Shell

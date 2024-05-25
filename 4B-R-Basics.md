@@ -13,12 +13,9 @@ variables (in the columns) and observations (in the rows).
 mpg contains observations collected by the US Environmental Protection
 Agency on 38 models of car.
 
-``` r
-list.of.packages <- c("tidyverse", "ggsci","ggtree","ggtreeExtra","treeio",
-                      "ape","RColorBrewer","lubridate","ggpubr")
-new.packages <- list.of.packages[!(list.of.packages %in% installed.packages()[,"Package"])]
-if(length(new.packages)) install.packages(new.packages)
-```
+><img src="images/warn.png" width="25"/> Make sure you have installed all the R packages first. See page [1D - Install Software](1D-Install-Software) and follow the instructions under [Step 1.D](1D-Install-Software#rpackages) to use the terminal to install the required packages in R. 
+
+
 
 ``` r
 library(tidyverse)

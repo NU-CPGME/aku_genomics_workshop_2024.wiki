@@ -18,10 +18,10 @@ cd nanopore_reads
 cat PA_nanopore_pt1.fastq.gz PA_nanopore_pt2.fastq.gz > PA_nanopore.fastq.gz
 ```
 
-##  2. Create the conda environment
+##  2. Create the micromamba environment
 
 ```
-conda create -y \
+micromamba create -y \
   -n nanopore \
   -c conda-forge \
   -c bioconda \
@@ -45,7 +45,7 @@ To see other filtering options, follow the link above.
 Filtlong outputs the filtered reads to STDOUT, so we'll capture that output with a pipe `|` and gzip it:
 
 ```
-conda activate nanopore
+micromamba activate nanopore
 
 filtlong \
   --min_length 1000 \
@@ -117,11 +117,11 @@ Bandage load raven.gfa
 <details>
 <summary><i>OPTIONAL: Click here for Flye assembly instructions</i></summary>
 
-To assemble the reads using Flye, you will first need to create a conda environment for Flye: 
+To assemble the reads using Flye, you will first need to create a micromamba environment for Flye: 
 
 ```Shell
-conda deactivate
-conda create -y \
+micromamba deactivate
+micromamba create -y \
   -n flye \
   -c conda-forge \
   -c bioconda \
@@ -132,7 +132,7 @@ conda create -y \
 To run the assembly, we'll call Flye using one thread and output the results to a directory "flye_assembly". Since our reads were generated on an Oxford Nanopore R10.4.1 flowcell using the super high accuracy basecalling model, we will use the `--nano-hq` for the reads. We'll also activate the scaffolding feature for the graph output. Note that scaffolding is off by default as it may add gaps to the assembly contigs. We'll use it for demonstration purposes here, but you will usually leave scaffolding off.    
 
 ```Shell
-conda activate flye
+micromamba activate flye
 flye \
   --nano-hq PA_nanopore_filt.fastq.gz \
   --threads 1 \
@@ -163,11 +163,11 @@ Bandage load flye_assembly/assembly_graph.gfa
 
 <details>
 <summary><i>OPTIONAL: Click here for Miniasm assembly instructions</i></summary>
-To assemble the reads using the Minimap2 / Miniasm / Minipolish pipeline, you will first need to create a conda environment: 
+To assemble the reads using the Minimap2 / Miniasm / Minipolish pipeline, you will first need to create a micromamba environment: 
 
 ```Shell
-conda deactivate
-conda create -y \
+micromamba deactivate
+micromamba create -y \
   -n miniasm \
   -c conda-forge \
   -c bioconda \
@@ -178,7 +178,7 @@ conda create -y \
 1. First we'll use minimap2 to align all of our sequence reads to each other (all-vs-all) using built-in parameters optimized for Nanopore reads (`-x ava-ont`) and identify all the overlap coordinates. The output of minimap2 is a .paf formatted file. We'll gzip this to save storage space.
 
 	```Shell
-	conda activate miniasm
+	micromamba activate miniasm
 	minimap2 \
 	  -x ava-ont \
 	  -t 1 \
@@ -238,8 +238,8 @@ The `-i` option points to our sequence reads and `-d` is the assembly produced b
 As newer versions of the Dorado basecaller output the name of the basecalling model in the header of each read, Medaka will try to automatically detect the model from the input reads. If you are using reads generated from older versions of Guppy, for instance, you may have to manually provide Medaka with the model. 
 
 ```Shell
-conda deactivate
-conda activate nanopore
+micromamba deactivate
+micromamba activate nanopore
 medaka_consensus \
   -i PA_nanopore_filt.fastq.gz \
   -d raven.fasta \
@@ -260,7 +260,7 @@ wget -O PAO1.gbk.gz https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/006/765/GCA
 gzip -d PAO1.gbk.gz
 ```
 
-Use the `annotation` conda environment and generate annotations from your Medaka consensus sequence.
+Use the `annotation` micromamba environment and generate annotations from your Medaka consensus sequence.
 
 </details>
 

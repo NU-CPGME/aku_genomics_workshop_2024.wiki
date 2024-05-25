@@ -17,7 +17,7 @@ Although the software that can be installed with `apt` is extensive, it is not c
 
 ## Software to Install
 
-### Step 1.A - Tablet  <img src="images/tablet.png" width="60"/>
+### Step 1.A - Tablet  <a href="https://ics.hutton.ac.uk/tablet/"><img src="images/tablet.png" width="60"/></a>
 
 [Tablet](https://ics.hutton.ac.uk/tablet/) is a program that can be used to visualize and analyze read-based alignments against a reference sequence. 
 
@@ -30,7 +30,7 @@ Although the software that can be installed with `apt` is extensive, it is not c
 * Download the Linux 64-bit version of Tablet from [https://ics.hutton.ac.uk/tablet/download-tablet/](https://ics.hutton.ac.uk/tablet/download-tablet/)
  
 
-### Step 1.B - FigTree  <img src="images/FigTree.png" width="60"/>
+### Step 1.B - FigTree  <a href="http://tree.bio.ed.ac.uk/software/figtree/"><img src="images/FigTree.png" width="60"/></a>
 
 [FigTree](http://tree.bio.ed.ac.uk/software/figtree/) is a program to view phylogenetic trees. Files that can be viewed in FigTree generally end with the suffix `.tre` or `.nwk`.  
 
@@ -41,19 +41,20 @@ Although the software that can be installed with `apt` is extensive, it is not c
      ```
 
 
-### Step 1.C - SeaView  &nbsp;<img src="images/seaview.png" width="50"/>
+### Step 1.C - SeaView  &nbsp;<a href="http://doua.prabi.fr/software/seaview"><img src="images/seaview.png" width="50"/></a>
 
 [SeaView](http://doua.prabi.fr/software/seaview) is a program that can view and generate multiple sequence alignments of DNA and protein sequence as well as multiple other functions.
 
-* To terminal:
+* In terminal:
 
     ```Shell
     sudo apt install seaview
     ```
 
-### Step 1.D - R and RStudio <img src="images/Rlogo.svg" width="50"/> &nbsp; <img src="images/rstudio-icon.png" width="50"/> 
+### Step 1.D - R <a href="https://www.r-project.org/"><img src="images/Rlogo.svg" width="50"/></a> &nbsp; and RStudio <a href="https://posit.co/download/rstudio-desktop/"><img src="images/rstudio-icon.png" width="50"/></a> 
 
-R is a statistical and graphics programming and analysis software with several other applications to aid in the analysis of genomics data. RStudio is an application for programming and running R code and visualizing output. 
+[R](https://www.r-project.org/) is a statistical and graphics programming and analysis software with several other applications to aid in the analysis of genomics data. </br>
+[RStudio](https://posit.co/download/rstudio-desktop/) is an application for programming and running R code and visualizing output. 
 
 [Follow this link](https://computingforgeeks.com/how-to-install-r-and-rstudio-on-ubuntu-debian-mint/) for a nice guide on the installation process that is outlined below.
 
@@ -62,13 +63,39 @@ In this process we are using the program `wget` to download a file from a web ad
 * In terminal:
 
     ```Shell
-    sudo apt -y install r-base  
-    wget https://download1.rstudio.org/electron/jammy/amd64/rstudio-2023.12.1-402-amd64.deb  
-    sudo apt install -f ./rstudio-2023.12.1-402-amd64.deb  
+    wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | \
+        sudo gpg --dearmor -o /usr/share/keyrings/r-project.gpg
+        
+    echo "deb [signed-by=/usr/share/keyrings/r-project.gpg] \
+        https://cloud.r-project.org/bin/linux/ubuntu jammy-cran40/" | \
+        sudo tee -a /etc/apt/sources.list.d/r-project.list
+        
+    sudo apt update 
+    
+    sudo apt -y install r-base r-base-dev libcurl4-openssl-dev \
+        libfontconfig1-dev libharfbuzz-dev libfribidi-dev \
+        libfreetype6-dev libtiff5-dev libxml2-dev cmake 
+        
+    wget https://download1.rstudio.org/electron/jammy/amd64/rstudio-2023.12.1-402-amd64.deb
+      
+    sudo apt -y install -f ./rstudio-2023.12.1-402-amd64.deb  
+    
     rm rstudio-2023.12.1-402-amd64.deb  
     ```
+    
+><a name="rpackages"></a>These next commands install the R packages that are required for the [R Basics](4B-R-Basics) exercises later in the workshop. This installation is fairly long, so you don't have to run this command now, but please do so sometime before that session.
 
-### Step 1.E - Docker <img src="images/docker.png" width="50"/> and EPI2ME <img src="images/epi2me.png" width="50"/>
+* In terminal:   
+
+    ```Shell
+    sudo Rscript -e 'install.packages(c("tidyverse", "ggsci", "ape", \
+    "RColorBrewer", "lubridate","ggpubr", "rlang", "BiocManager")); \
+    library(BiocManager); \
+    BiocManager::install(c("ggtree", "ggtreeExtra", "treeio"))'
+    ```
+
+
+### Step 1.E - Docker <a href="https://www.docker.com/"><img src="images/docker.png" width="50"/></a> and EPI2ME <a href="https://labs.epi2me.io/about/"><img src="images/epi2me.png" width="50"/></a>
 
 Docker is a system for packaging software and all required supporting applications and libraries independent of the other software and setup of the host computer. Everything is packaged in "containers" that are self-contained. This allows for maximum reproducibility of results, avoidance of software conflicts, and enhanced security.
 

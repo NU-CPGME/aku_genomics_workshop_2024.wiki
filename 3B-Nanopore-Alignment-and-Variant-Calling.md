@@ -22,7 +22,7 @@ In the meantime we will practice a command line assembly and analysis. We will u
 We activate the environment
 
 ```
-conda activate nanopore
+micromamba activate nanopore
 ```
 
 And run the pipeline
@@ -43,8 +43,8 @@ samtools index COV07735.nanopore_sorted.bam
 Activate the `alignment` environment
 
 ```
-conda deactivate
-conda activate alignment
+micromamba deactivate
+micromamba activate alignment
 ```
 
 Trim primers

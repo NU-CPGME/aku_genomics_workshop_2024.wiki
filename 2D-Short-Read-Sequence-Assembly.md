@@ -11,10 +11,10 @@ Now we'll generate a _de novo_ whole genome assembly from our trimmed reads. For
 
 **Commands**
 
-Activate conda environment if you haven't already 
+Activate mamba environment if you haven't already 
 
 ```Shell
-conda activate assembly
+micromamba activate assembly
 ```
 
 ```Shell
@@ -80,7 +80,7 @@ After assembly you'll want some sense of the quality of the assembly. This usual
 * Percent GC content (i.e. the percentage of the sequence that is either cytosine or guanine bases) should also be compared to the expected genome GC content. 
 * N50 is length of the contig such that contigs that length or longer account for >= 50% of the total assembly size. A small N50 value may indicate a more fragmented assembly.
 
-A tool that can be used for calculating these values is [Quast](http://quast.sourceforge.net/quast.html). This software is available as either a command-line program or through an interactive website: <http://cab.cc.spbu.ru/quast/>. As the web version is intermittently down, we have already installed the command-line version with conda.
+A tool that can be used for calculating these values is [Quast](http://quast.sourceforge.net/quast.html). This software is available as either a command-line program or through an interactive website: <http://cab.cc.spbu.ru/quast/>. As the web version is intermittently down, we have already installed the command-line version with micromamba.
 
 **Commands**
 

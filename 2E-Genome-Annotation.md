@@ -4,10 +4,10 @@
 *Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)*   
 
 ---
-Activate the conda environment:
+Activate the mamba environment:
 
 ```Shell
-conda activate annotation
+micromamba activate annotation
 ```
 
 ## Section 1 - Genome annotation using prokka
